@@ -1,0 +1,166 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Updated color palette for K-CCTYC child-friendly yellow theme */
+  --background: oklch(1 0 0); /* Pure white */
+  --foreground: oklch(0.3 0 0); /* Dark gray for text readability */
+  --card: oklch(0.98 0.02 85); /* Light yellow tint for cards */
+  --card-foreground: oklch(0.3 0 0);
+  --popover: oklch(0.85 0.15 85); /* Bright yellow for popovers */
+  --popover-foreground: oklch(1 0 0); /* White text on yellow */
+  --primary: oklch(0.75 0.15 85); /* Main yellow (#fbbf24 equivalent) */
+  --primary-foreground: oklch(1 0 0); /* White text on yellow buttons */
+  --secondary: oklch(0.98 0.02 85); /* Light yellow background */
+  --secondary-foreground: oklch(0.3 0 0);
+  --muted: oklch(0.96 0.01 85); /* Very light yellow for muted areas */
+  --muted-foreground: oklch(0.5 0 0);
+  --accent: oklch(0.7 0.15 140); /* Green accent (#4ade80 equivalent) */
+  --accent-foreground: oklch(0.3 0 0);
+  --destructive: oklch(0.55 0.2 25); /* Red for errors */
+  --destructive-foreground: oklch(1 0 0);
+  --border: oklch(0.9 0.01 85); /* Light yellow-tinted borders */
+  --input: oklch(0.98 0.02 85); /* Light yellow input backgrounds */
+  --ring: oklch(0.65 0.15 220); /* Blue focus ring (#60a5fa equivalent) */
+  --chart-1: oklch(0.7 0.15 140); /* Green for charts */
+  --chart-2: oklch(0.65 0.15 220); /* Blue for charts */
+  --chart-3: oklch(0.75 0.15 85); /* Yellow for charts */
+  --chart-4: oklch(0.6 0.2 40); /* Orange for charts */
+  --chart-5: oklch(0.8 0.1 300); /* Purple for charts */
+  --radius: 0.75rem; /* Increased radius for child-friendly rounded corners */
+  --sidebar: oklch(0.98 0.02 85);
+  --sidebar-foreground: oklch(0.3 0 0);
+  --sidebar-primary: oklch(0.75 0.15 85);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: oklch(0.7 0.15 140);
+  --sidebar-accent-foreground: oklch(0.3 0 0);
+  --sidebar-border: oklch(0.9 0.01 85);
+  --sidebar-ring: oklch(0.65 0.15 220);
+}
+
+.dark {
+  /* Dark mode with warmer, child-friendly colors */
+  --background: oklch(0.15 0.02 85); /* Dark yellow-tinted background */
+  --foreground: oklch(0.95 0.01 85); /* Light yellow-tinted text */
+  --card: oklch(0.18 0.02 85);
+  --card-foreground: oklch(0.95 0.01 85);
+  --popover: oklch(0.18 0.02 85);
+  --popover-foreground: oklch(0.95 0.01 85);
+  --primary: oklch(0.75 0.15 85); /* Keep bright yellow in dark mode */
+  --primary-foreground: oklch(0.15 0.02 85); /* Dark text on yellow */
+  --secondary: oklch(0.22 0.02 85);
+  --secondary-foreground: oklch(0.95 0.01 85);
+  --muted: oklch(0.22 0.02 85);
+  --muted-foreground: oklch(0.7 0.01 85);
+  --accent: oklch(0.7 0.15 140); /* Keep green accent */
+  --accent-foreground: oklch(0.15 0.02 85);
+  --destructive: oklch(0.6 0.2 25);
+  --destructive-foreground: oklch(0.95 0.01 85);
+  --border: oklch(0.22 0.02 85);
+  --input: oklch(0.22 0.02 85);
+  --ring: oklch(0.65 0.15 220);
+  --chart-1: oklch(0.7 0.15 140);
+  --chart-2: oklch(0.65 0.15 220);
+  --chart-3: oklch(0.75 0.15 85);
+  --chart-4: oklch(0.6 0.2 40);
+  --chart-5: oklch(0.8 0.1 300);
+  --sidebar: oklch(0.18 0.02 85);
+  --sidebar-foreground: oklch(0.95 0.01 85);
+  --sidebar-primary: oklch(0.75 0.15 85);
+  --sidebar-primary-foreground: oklch(0.15 0.02 85);
+  --sidebar-accent: oklch(0.7 0.15 140);
+  --sidebar-accent-foreground: oklch(0.15 0.02 85);
+  --sidebar-border: oklch(0.22 0.02 85);
+  --sidebar-ring: oklch(0.65 0.15 220);
+}
+
+@theme inline {
+  /* Updated font variables for child-friendly typography */
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    /* Added child-friendly base styles */
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  /* Child-friendly button and interactive element styles */
+  button {
+    @apply transition-all duration-200 ease-in-out;
+  }
+
+  button:hover {
+    @apply scale-105;
+  }
+
+  /* Larger touch targets for young children */
+  .child-friendly-button {
+    @apply min-h-12 min-w-12 text-lg font-semibold;
+  }
+
+  /* Playful animations for engagement */
+  .bounce-gentle {
+    animation: bounce-gentle 2s infinite;
+  }
+
+  @keyframes bounce-gentle {
+    0%,
+    20%,
+    50%,
+    80%,
+    100% {
+      transform: translateY(0);
+    }
+    40% {
+      transform: translateY(-5px);
+    }
+    60% {
+      transform: translateY(-3px);
+    }
+  }
+}
